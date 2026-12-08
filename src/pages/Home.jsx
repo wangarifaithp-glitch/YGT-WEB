@@ -4,7 +4,6 @@ import { products } from '../data/products'
 import { categories } from '../data/categories'
 import ProductCard from '../components/ProductCard'
 import ImageWithFallback from '../components/ImageWithFallback'
-import Button from '../components/Button'
 
 export default function Home() {
   const featured = products.filter((product) => product.featured).slice(0, 4)
@@ -17,11 +16,6 @@ export default function Home() {
           <h1>Deliciously smooth.<br /><em>Simply joyful.</em></h1>
           <p>Real fruit, cultured goodness and a creamy finish in every spoonful. Meet the yogurt you'll look forward to.</p>
           <div className="hero-actions"><Link className="btn btn-primary" to="/shop">Shop now <ArrowRight size={18} /></Link><Link className="text-link" to="/shop?category=classic">Explore flavours</Link></div>
-        </div>
-        <div className="hero-visual">
-          <div className="berry berry-one" /><div className="berry berry-two" /><div className="berry berry-three" />
-          <div className="hero-bowl"><ImageWithFallback src="/images/strawberry-yogurt.jpg" alt="Creamy strawberry yogurt" /></div>
-          <div className="fresh-note"><Leaf size={18} /><span><strong>100% fresh</strong> No artificial colours</span></div>
         </div>
       </section>
 

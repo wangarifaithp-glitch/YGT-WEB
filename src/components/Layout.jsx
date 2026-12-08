@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Outlet, Link, NavLink } from 'react-router-dom'
+import { Outlet, Link, NavLink, useLocation } from 'react-router-dom'
 import { Search, UserRound, ShoppingBag, Menu, X, Camera, Globe2, Music2 } from 'lucide-react'
 import { business } from '../config/business'
 import { useCart } from '../hooks/useCart'
@@ -8,9 +8,10 @@ export default function Layout() {
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
   const { quantity } = useCart()
+  const { pathname } = useLocation()
   const close = () => setOpen(false)
   return (
-    <>
+    <div className={pathname === '/' ? 'site-shell homepage-shell' : 'site-shell'}>
       <div className="announcement">Freshly churned happiness — Free delivery on orders above KSh {business.freeDeliveryMinimum}</div>
       <header className="header">
         <Link className="brand" to="/" onClick={close}><span>Y</span>Yumberry</Link>
@@ -41,6 +42,6 @@ export default function Layout() {
         </div>
         <div className="footer-bottom"><span>© 2026 Yumberry. All rights reserved.</span><span>VISA · Mastercard · M-Pesa</span></div>
       </footer>
-    </>
+    </div>
   )
 }
