@@ -28,7 +28,13 @@ export default function Shop() {
 
   return (
     <div className="shop-page">
-      <header className="shop-header"><p className="eyebrow">The full collection</p><h1>Find your fresh favourite</h1><p>{products.length} creamy flavours, three sizes and plenty of reasons to come back.</p></header>
+      <header className="shop-header">
+        <div className="page-header-art" aria-hidden="true">
+          <img src="/images/page-headers/mixed-berry-bowl.jpg" alt="" />
+          <img src="/images/page-headers/cookies-and-cream-bowl.jpg" alt="" />
+        </div>
+        <p className="eyebrow">The full collection</p><h1>Find your fresh favourite</h1><p>{products.length} creamy flavours, three sizes and plenty of reasons to come back.</p>
+      </header>
       <div className="shop-layout">
         <aside className="filters">
           <div className="filter-title"><SlidersHorizontal size={18} /><strong>Filters</strong></div>

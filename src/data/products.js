@@ -1,4 +1,5 @@
 import { categories } from './categories.js'
+import { flavourPhotos } from './flavourPhotos.js'
 
 const priceGroups = {
   'Classic and Fruity': { '250ml': 100, '500ml': 180, '1 litre': 330 },
@@ -42,16 +43,6 @@ const catalogue = [
   ['Premium and Mixed','Strawberry Cheesecake','Juicy strawberry layered with sweet cheesecake flavor.'],
 ]
 
-const imageOverrides = {
-  strawberry: '/images/strawberry-yogurt.jpg',
-  raspberry: '/images/berry-breakfast.jpg',
-  'mixed-berry': '/images/berry-breakfast.jpg',
-  'strawberry-banana': '/images/strawberry-parfait.jpg',
-  'strawberry-cheesecake': '/images/strawberry-yogurt.jpg',
-  'mango-coconut': '/images/strawberry-parfait.jpg',
-  'lemon-cheesecake': '/images/berry-yogurt-bowl.jpg',
-}
-
 export const products = catalogue.map(([category, name, description], index) => {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   const categoryInfo = categories.find((item) => item.key === category)
@@ -61,7 +52,7 @@ export const products = catalogue.map(([category, name, description], index) => 
     category,
     categoryId: categoryInfo.id,
     description,
-    image: imageOverrides[slug] || `/images/samples/${slug}/01-transparent-glass-jar.svg`,
+    image: flavourPhotos[slug] || `/images/samples/${slug}/01-transparent-glass-jar.svg`,
     availableSizes: ['250ml', '500ml', '1 litre'],
     prices: priceGroups[category],
     available: true,

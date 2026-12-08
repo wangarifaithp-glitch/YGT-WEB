@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Minus, Plus, ShoppingBag, X, ChevronLeft, ChevronRight, Heart } from 'lucide-react'
+import { ArrowLeft, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { products } from '../data/products'
 import { getSamplesForFlavour } from '../data/flavourSamples'
 import { useCart } from '../hooks/useCart'
@@ -19,7 +19,6 @@ export default function FlavourDetails() {
 
   if (!product) return <div className="empty-state"><h1>Flavour not found</h1><Link className="btn btn-primary" to="/explore">Explore flavours</Link></div>
   const openGallery = (index) => setGalleryIndex(index)
-  const moveGallery = (direction) => setGalleryIndex((current) => (current + direction + samples.length) % samples.length)
   const addSelected = () => addItem(product, size, quantity, selectedSample)
 
   return (
@@ -27,7 +26,7 @@ export default function FlavourDetails() {
       <Link className="back-link" to="/explore"><ArrowLeft size={16} /> Back to flavour explorer</Link>
       <div className="flavour-detail-grid">
         <div className="flavour-gallery">
-          <div className="gallery-main"><span className="gallery-category">{product.category}</span><ImageWithFallback src={selectedSample?.image || product.image} alt={`${product.name} ${selectedSample?.presentation || 'yogurt'}`} /><button className="gallery-heart" aria-label="Save flavour"><Heart /></button></div>
+          <div className="gallery-main"><span className="gallery-category">{product.category}</span><ImageWithFallback src={selectedSample?.image || product.image} alt={`${product.name} ${selectedSample?.presentation || 'yogurt'}`} /></div>
           <div className="gallery-thumbs">{samples.map((sample, index) => <button key={sample.id} className={selectedSample?.id === sample.id ? 'active' : ''} onClick={() => { setSelectedSample(sample); openGallery(index) }}><ImageWithFallback src={sample.image} alt={sample.name} /></button>)}</div>
         </div>
 
@@ -52,7 +51,7 @@ export default function FlavourDetails() {
         </aside>
       </div>
 
-      {galleryIndex !== null && <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setGalleryIndex(null)}><button className="lightbox-close" onClick={() => setGalleryIndex(null)} aria-label="Close gallery"><X /></button><button className="lightbox-arrow left" onClick={(event) => { event.stopPropagation(); moveGallery(-1) }} aria-label="Previous image"><ChevronLeft /></button><div className="lightbox-image" onClick={(event) => event.stopPropagation()}><ImageWithFallback src={samples[galleryIndex].image} alt={samples[galleryIndex].name} /><h3>{samples[galleryIndex].name}</h3><p>{samples[galleryIndex].description}</p><button className="btn btn-primary" onClick={() => { setSelectedSample(samples[galleryIndex]); setGalleryIndex(null) }}>Select this presentation</button></div><button className="lightbox-arrow right" onClick={(event) => { event.stopPropagation(); moveGallery(1) }} aria-label="Next image"><ChevronRight /></button></div>}
+      {galleryIndex !== null && <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setGalleryIndex(null)}><button className="lightbox-close" onClick={() => setGalleryIndex(null)} aria-label="Close gallery"><X /></button><div className="lightbox-image" onClick={(event) => event.stopPropagation()}><ImageWithFallback src={samples[galleryIndex].image} alt={samples[galleryIndex].name} /><h3>{samples[galleryIndex].name}</h3><p>{samples[galleryIndex].description}</p><button className="btn btn-primary" onClick={() => { setSelectedSample(samples[galleryIndex]); setGalleryIndex(null) }}>Select this presentation</button></div></div>}
     </div>
   )
 }

@@ -39,6 +39,10 @@ export default function Explore() {
   return (
     <div className="explore-page">
       <header className="explore-header">
+        <div className="page-header-art" aria-hidden="true">
+          <img src="/images/page-headers/mixed-berry-bowl.jpg" alt="" />
+          <img src="/images/page-headers/cookies-and-cream-bowl.jpg" alt="" />
+        </div>
         <p className="eyebrow">Your perfect spoonful</p>
         <h1>Explore Our Flavours</h1>
         <p>Find your favourite yogurt, then choose the presentation that suits your moment.</p>
@@ -66,7 +70,6 @@ export default function Explore() {
               <Link className="flavour-image" to={`/flavour/${product.id}`}>
                 {product.bestseller && <span className="flavour-badge">Popular</span>}
                 <ImageWithFallback src={samples[5]?.image || product.image} alt={`${product.name} yogurt samples`} />
-                <div className="sample-count">{samples.length} samples</div>
               </Link>
               <div className="flavour-copy"><p>{product.category}</p><h2>{product.name}</h2><div><strong>KSh {product.prices['250ml']} <small>- {product.prices['1 litre']}</small></strong><Link to={`/flavour/${product.id}`}>View details →</Link></div></div>
             </article>

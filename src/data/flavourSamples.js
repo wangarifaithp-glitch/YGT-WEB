@@ -1,4 +1,12 @@
 ﻿import { products } from './products.js'
+import { flavourPhotos } from './flavourPhotos.js'
+
+const sampleImageOverrides = {
+  'YGT-001-S01': '/images/samples/strawberry/01-transparent-glass-jar.jpg',
+  'YGT-001-S02': '/images/samples/strawberry/02-branded-plastic-bottle.jpg',
+  'YGT-001-S06': '/images/samples/strawberry/06-fresh-fruit-toppings.png',
+  'YGT-003-S05': '/images/samples/blueberry/05-creamy-serving-bowl.png',
+}
 
 const presentationStyles = [
   ['glass-jar', 'Transparent glass jar'],
@@ -20,7 +28,9 @@ export const flavourSamples = products.flatMap((product) =>
       id: `${product.id}-S${String(index + 1).padStart(2, '0')}`,
       flavourId: product.id,
       name: `${name} - ${product.name}`,
-      image: `/images/samples/${flavourSlug}/${String(index + 1).padStart(2, '0')}-${style}.svg`,
+      image: sampleImageOverrides[`${product.id}-S${String(index + 1).padStart(2, '0')}`]
+        || (index === 5 ? flavourPhotos[flavourSlug] : null)
+        || `/images/samples/${flavourSlug}/${String(index + 1).padStart(2, '0')}-${style}.svg`,
       presentation: name,
       style,
       description: `A distinct ${name.toLowerCase()} presentation of ${product.name} yogurt.`,
